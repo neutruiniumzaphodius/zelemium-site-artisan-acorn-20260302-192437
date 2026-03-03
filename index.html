@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Artisan Acorn</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.258.0/dist/lucide.min.js"></script>
+  <style>
+    :root {
+      --color-primary:   #A98467;
+      --color-secondary:#F2E8CF;
+      --color-accent:   #D59D36;
+      --color-bg:       #FFFFFF;
+      --color-text:     #333333;
+      --color-muted:    #777777;
+      --space-0:0;
+      --space-1:4px;
+      --space-2:8px;
+      --space-3:12px;
+      --space-4:16px;
+      --space-5:24px;
+      --space-6:32px;
+      --space-7:48px;
+      --space-8:64px;
+      --radius-sm:4px;
+      --radius-md:8px;
+      --radius-lg:12px;
+      --shadow-sm:0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md:0 4px 12px rgba(0,0,0,0.12);
+      --shadow-lg:0 8px 24px rgba(0,0,0,0.16);
+      --transition:all 250ms cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Open Sans',system-ui,sans-serif; color:var(--color-text); background:var(--color-bg); }
+    h1, h2, h3 { font-family:'Lora',serif; }
+    h1 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.2; margin-bottom:var(--space-5); }
+    h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.3; margin-bottom:var(--space-5); }
+    h3 { font-size:clamp(1.5rem,3vw,2rem); line-height:1.4; margin-bottom:var(--space-4); }
+    p, li, a, button, input, textarea { font-size:clamp(1rem,2vw,1.125rem); }
+    .font-heading { font-family:'Lora',serif; }
+    .btn {
+      min-height:44px; min-width:44px;
+      display:inline-flex; align-items:center; justify-center;
+      padding:var(--space-3) var(--space-5);
+      border-radius:var(--radius-md);
+      transition: var(--transition);
+    }
+    .btn-primary { background:var(--color-primary); color:#fff; }
+    .btn-secondary { background:var(--color-accent); color:#fff; }
+    .btn-primary:hover, .btn-primary:focus-visible { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .btn-secondary:hover, .btn-secondary:focus-visible { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .input {
+      width:100%; padding:var(--space-3);
+      border:1px solid var(--color-muted);
+      background:#fff;
+      color:var(--color-text);
+    }
+    .input:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+    .card {
+      background:#fff;
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .card:hover, .card:focus-visible { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .fade-up { opacity:0; transform:translateY(20px); transition:opacity 600ms ease-out, transform 600ms ease-out; }
+    .fade-up.in-view { opacity:1; transform:none; }
+    .skip-link {
+      position:absolute; left:-999px; top:-999px;
+      background:#fff; color:#000; padding:var(--space-2);
+    }
+    .skip-link:focus { position:static; left:auto; top:auto; }
+    .focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+    a { min-height:44px; min-width:44px; }
+    button { min-height:44px; min-width:44px; }
+    .nav-link { padding:var(--space-2); }
+    .nav-link:hover, .nav-link:focus-visible { text-decoration:underline; text-underline-offset:4px; }
+    .link-underline { position:relative; }
+    .link-underline::after {
+      content:"";
+      position:absolute;
+      left:0; bottom:0;
+      width:0; height:2px;
+      background:var(--color-primary);
+      transition:width 0.3s ease;
+    }
+    .link-underline:hover::after, .link-underline:focus-visible::after { width:100%; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  </style>
+</head>
+<body class="font-sans bg-var(--color-bg) text-var(--color-text)">
+  <a href="#main-content" class="skip-link sr-only focus-visible">Skip to content</a>
+
+  <header class="fixed inset-x-0 top-0 z-50 bg-white bg-opacity-90 backdrop-blur-sm">
+    <nav class="flex items-center justify-between max-w-7xl mx-auto p-4">
+      <a href="#" class="text-2xl font-semibold text-var(--color-primary)">Artisan Acorn</a>
+      <button id="nav-toggle" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu" class="lg:hidden focus-visible">
+        <svg class="lucide lucide-menu w-6 h-6"></svg>
+      </button>
+      <ul id="mobile-nav" class="hidden fixed inset-0 bg-white flex flex-col items-center justify-center gap-6 text-2xl">
+        <li><a href="#hero" class="nav-link focus-visible">Home</a></li>
+        <li><a href="#about" class="nav-link focus-visible">About</a></li>
+        <li><a href="#features" class="nav-link focus-visible">Features</a></li>
+        <li><a href="#testimonials" class="nav-link focus-visible">Testimonials</a></li>
+        <li><a href="#contact" class="nav-link focus-visible">Contact</a></li>
+      </ul>
+      <ul class="hidden lg:flex space-x-6">
+        <li><a href="#hero" class="nav-link focus-visible">Home</a></li>
+        <li><a href="#about" class="nav-link focus-visible">About</a></li>
+        <li><a href="#features" class="nav-link focus-visible">Features</a></li>
+        <li><a href="#testimonials" class="nav-link focus-visible">Testimonials</a></li>
+        <li><a href="#contact" class="nav-link focus-visible">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="pt-20">
+    <!-- Hero -->
+    <section id="hero" class="py-24 px-4 lg:px-8 bg-gradient-to-r from-var(--color-primary) to-var(--color-accent) text-white text-center">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl mb-6">Artisan Acorn</h1>
+        <p class="mb-8">Handcrafted Goods from North Carolina Artisans</p>
+        <a href="#about" class="btn btn-primary inline-block">Learn More</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 px-4 lg:px-8 bg-var(--color-bg) fade-up">
+      <div class="max-w-7xl mx-auto grid gap-8 sm:grid-cols-2 items-center">
+        <div class="fade-up">
+          <img src="https://picsum.photos/800/500" alt="Artisan workshop" class="rounded-lg shadow-md max-w-full h-auto">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h2 class="font-heading text-3xl mb-4">About Us</h2>
+          <p class="mb-4">Discover the story behind Artisan Acorn, a celebration of North Carolina's finest artisans.</p>
+          <a href="#contact" class="btn btn-secondary inline-block mt-4">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-16 bg-var(--color-secondary) px-4 lg:px-8 fade-up">
+      <div class="max-w-7xl mx-auto text-center">
+        <h2 class="font-heading text-3xl mb-8">Features</h2>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="card fade-up">
+            <h3 class="font-heading text-xl mb-2">Quality Craftsmanship</h3>
+            <p>Each piece is meticulously crafted by skilled artisans.</p>
+          </div>
+          <div class="card fade-up">
+            <h3 class="font-heading text-xl mb-2">Sustainable Materials</h3>
+            <p>We source eco‑friendly materials for a greener future.</p>
+          </div>
+          <div class="card fade-up">
+            <h3 class="font-heading text-xl mb-2">Unique Designs</h3>
+            <p>Every item tells a story through its distinctive design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 bg-var(--color-bg) px-4 lg:px-8 fade-up">
+      <div class="max-w-7xl mx-auto text-center">
+        <h2 class="font-heading text-3xl mb-8">What Our Customers Say</h2>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="card fade-up flex flex-col items-center p-6 text-center">
+            <img src="https://picsum.photos/80/80?random=1" alt="Emily R." class="rounded-full mb-4 w-20 h-20 object-cover">
+            <p class="italic mb-4">“I fell in love with the hand‑woven blanket I bought. It feels like a piece of history wrapped around me.”</p>
+            <span class="font-semibold">Emily R., Asheville, NC</span>
+          </div>
+          <div class="card fade-up flex flex-col items-center p-6 text-center">
+            <img src="https://picsum.photos/80/80?random=2" alt="James T." class="rounded-full mb-4 w-20 h-20 object-cover">
+            <p class="italic mb-4">“The craftsmanship is unmatched. Every mug tells a story, and I love sharing that with friends.”</p>
+            <span class="font-semibold">James T., Raleigh, NC</span>
+          </div>
+          <div class="card fade-up flex flex-col items-center p-6 text-center">
+            <img src="https://picsum.photos/80/80?random=3" alt="Sofia L." class="rounded-full mb-4 w-20 h-20 object-cover">
+            <p class="italic mb-4">“Supporting local artisans feels good, and the quality is incredible. My home feels warmer already.”</p>
+            <span class="font-semibold">Sofia L., Charlotte, NC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-var(--color-primary) text-white px-4 lg:px-8 fade-up">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="font-heading text-3xl text-center mb-4">Get in Touch</h2>
+        <p class="text-center mb-8">We’d love to hear from you – whether you have a question, feedback, or just want to say hello.</p>
+        <form id="contact-form" class="space-y-6" novalidate>
+          <div>
+            <label for="name" class="sr-only">Name</label>
+            <input type="text" id="name" name="name" class="input rounded-md w-full" placeholder="Your Name" required minlength="2" aria-required="true">
+          </div>
+          <div>
+            <label for="email" class="sr-only">Email</label>
+            <input type="email" id="email" name="email" class="input rounded-md w-full" placeholder="you@example.com" required aria-required="true">
+          </div>
+          <div>
+            <label for="message" class="sr-only">Message</label>
+            <textarea id="message" name="message" rows="5" class="input rounded-md w-full" placeholder="Your Message" required minlength="20" aria-required="true"></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary w-full">Send Message</button>
+          <p id="form-success" class="hidden text-center mt-4 font-semibold">Thank you! Your message has been sent. We’ll reply within 24 hours.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-var(--color-secondary) text-var(--color-text) py-8 px-4 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col items-center space-y-4">
+        <a href="#" class="text-2xl font-semibold text-var(--color-primary)">Artisan Acorn</a>
+        <p class="text-sm">Handcrafted Goods from North Carolina Artisans</p>
+        <nav class="flex space-x-6">
+          <a href="#hero" class="hover:text-var(--color-primary)">Home</a>
+          <a href="#about" class="hover:text-var(--color-primary)">About</a>
+          <a href="#features" class="hover:text-var(--color-primary)">Features</a>
+          <a href="#testimonials" class="hover:text-var(--color-primary)">Testimonials</a>
+          <a href="#contact" class="hover:text-var(--color-primary)">Contact</a>
+        </nav>
+        <div class="flex space-x-4">
+          <a href="#" aria-label="Facebook"><svg class="lucide lucide-facebook w-5 h-5"></svg></a>
+          <a href="#" aria-label="Instagram"><svg class="lucide lucide-instagram w-5 h-5"></svg></a>
+          <a href="#" aria-label="Twitter"><svg class="lucide lucide-twitter w-5 h-5"></svg></a>
+        </div>
+        <small class="text-xs">&copy; 2026 Artisan Acorn. All rights reserved.</small>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Skip link focus style
+    const skipLink = document.querySelector('.skip-link');
+    // Navigation toggle
+    const toggleBtn = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('mobile-nav');
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', !expanded);
+      navMenu.classList.toggle('hidden');
+      if (!expanded) {
+        const firstLink = navMenu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !navMenu.classList.contains('hidden')) {
+        toggleBtn.click();
+      }
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', e => {
+      if (!navMenu.classList.contains('hidden') && !navMenu.contains(e.target) && e.target !== toggleBtn) {
+        toggleBtn.click();
+      }
+    });
+
+    // IntersectionObserver for fade-up animations
+    const observerOptions = {
+      threshold: 0.2
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-up, .card, section').forEach(el => {
+      el.classList.add('fade-up');
+      observer.observe(el);
+    });
+
+    // Form handling
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      let valid = true;
+      if (name.length < 2) {
+        valid = false;
+        form.name.setCustomValidity('Please enter at least 2 characters.');
+      } else {
+        form.name.setCustomValidity('');
+      }
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        valid = false;
+        form.email.setCustomValidity('Enter a valid email address.');
+      } else {
+        form.email.setCustomValidity('');
+      }
+      if (message.length < 20) {
+        valid = false;
+        form.message.setCustomValidity('Message must be at least 20 characters.');
+      } else {
+        form.message.setCustomValidity('');
+      }
+
+      if (!valid) {
+        form.reportValidity();
+        return;
+      }
+
+      setTimeout(() => {
+        document.getElementById('form-success').classList.remove('hidden');
+        form.reset();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
